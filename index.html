@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JivaGreen – Sustainable Packaging</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g900:#0b2016;--g800:#1a4a2e;--g700:#2d7a4f;--g600:#3d9460;
+  --g500:#5aad6e;--g400:#7ec48e;--g300:#a8d5b0;--g100:#e8f5eb;--g50:#f4faf5;
+  --beige:#f8f4ed;--cream:#fdfaf6;--ink:#182818;--muted:#4a6050;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--g500);border-radius:4px;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:999;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 60px;height:64px;
+  background:rgba(253,250,246,.96);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(90,173,110,.12);
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 4px 24px rgba(26,74,46,.08);}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;}
+.logo-icon{width:34px;height:34px;background:var(--g800);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;white-space:nowrap;line-height:1;}
+.logo-text span:first-child{color:var(--g800);}
+.logo-text span:last-child{color:var(--g500);}
+.nav-links{display:flex;gap:24px;list-style:none;align-items:center;}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.82rem;font-weight:500;transition:color .2s;white-space:nowrap;}
+.nav-links a:hover{color:var(--g700);}
+.nav-cta{background:var(--g800) !important;color:#fff !important;padding:8px 20px;border-radius:100px;font-weight:600 !important;transition:background .2s !important;}
+.nav-cta:hover{background:var(--g600) !important;}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:60px;padding:100px 60px 60px;
+  background:linear-gradient(160deg,var(--cream) 55%,#e8f5eb 100%);
+  position:relative;overflow:hidden;
+}
+.hero-glow{position:absolute;right:-100px;top:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(90,173,110,.12),transparent 65%);border-radius:50%;pointer-events:none;}
+.hero-glow2{position:absolute;left:-60px;bottom:-60px;width:400px;height:400px;background:radial-gradient(circle,rgba(168,213,176,.12),transparent 70%);border-radius:50%;pointer-events:none;}
+
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--g100);border:1px solid var(--g300);color:var(--g800);padding:5px 13px;border-radius:100px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px;}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,4.8vw,5rem);font-weight:800;line-height:1.06;color:var(--g800);}
+.hero-h1 .accent{color:var(--g500);}
+.hero-sub{margin-top:14px;font-size:.98rem;line-height:1.78;color:var(--muted);max-width:440px;}
+.hero-quote{margin-top:18px;font-size:1.05rem;font-weight:600;color:var(--g700);font-style:italic;border-left:3px solid var(--g500);padding-left:14px;}
+.hero-btns{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap;}
+.btn-dark{background:var(--g800);color:#fff;padding:13px 28px;border-radius:100px;text-decoration:none;font-weight:600;font-size:.88rem;transition:all .22s;display:inline-block;}
+.btn-dark:hover{background:var(--g700);transform:translateY(-2px);}
+.btn-out{background:transparent;color:var(--g800);padding:13px 28px;border-radius:100px;text-decoration:none;font-weight:600;font-size:.88rem;border:2px solid var(--g300);transition:all .22s;display:inline-block;}
+.btn-out:hover{border-color:var(--g700);transform:translateY(-2px);}
+
+/* Hero visual card */
+.hero-visual{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:16px;}
+.logo-card{
+  background:#fff;border-radius:28px;padding:40px 36px 30px;
+  box-shadow:0 28px 70px rgba(26,74,46,.12),0 4px 16px rgba(26,74,46,.06);
+  display:flex;flex-direction:column;align-items:center;gap:20px;
+  position:relative;overflow:hidden;width:100%;max-width:320px;
+}
+.logo-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--g800),var(--g500),var(--g300));}
+
+/* LOGO SVG */
+.brand-logo{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.brand-logo svg{width:180px;height:auto;}
+.brand-tagline-sm{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;}
+
+.stat-row{display:flex;gap:20px;}
+.stat{text-align:center;}
+.stat .n{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:800;color:var(--g700);line-height:1;}
+.stat .l{font-size:.62rem;color:var(--muted);font-weight:500;letter-spacing:.04em;margin-top:2px;}
+
+.eco-pills{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;}
+.pill{background:var(--g100);border:1px solid var(--g300);color:var(--g800);padding:5px 11px;border-radius:100px;font-size:.71rem;font-weight:600;}
+
+/* scroll indicator */
+.scroll-hint{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--muted);font-size:.72rem;margin-top:40px;animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+/* ── SECTIONS ── */
+.sec{padding:90px 60px;}
+.sec-label{display:inline-block;font-size:.67rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g700);margin-bottom:8px;}
+.sec-label.lt{color:var(--g300);}
+h2.title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.2vw,2.8rem);font-weight:800;line-height:1.12;color:var(--g800);}
+h2.title.wh{color:#fff;}
+.lead{font-size:.93rem;color:var(--muted);line-height:1.8;max-width:520px;margin-top:10px;}
+.lead.wh{color:rgba(255,255,255,.6);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+
+/* ── WHO WE ARE ── */
+#who{background:var(--g800);}
+.who-quote{margin-top:20px;padding:22px 24px;background:rgba(255,255,255,.07);border-left:3px solid var(--g500);border-radius:0 12px 12px 0;font-size:.92rem;line-height:1.8;color:rgba(255,255,255,.78);font-style:italic;}
+.who-note{color:rgba(255,255,255,.45);font-size:.8rem;margin-top:12px;line-height:1.7;}
+.founders{display:flex;gap:14px;margin-top:28px;}
+.fc{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:24px 16px;text-align:center;transition:background .2s,transform .25s;}
+.fc:hover{background:rgba(255,255,255,.13);transform:translateY(-4px);}
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--g500),var(--g300));display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 10px;}
+.fc h3{color:#fff;font-size:.95rem;font-weight:700;}
+.fc p{color:rgba(255,255,255,.48);font-size:.74rem;margin-top:4px;line-height:1.5;}
+.ftag{display:inline-block;margin-top:8px;background:rgba(90,173,110,.25);color:var(--g300);padding:3px 9px;border-radius:100px;font-size:.66rem;font-weight:700;}
+
+/* ── ABOUT ── */
+#about{background:var(--beige);}
+.feat-list{display:flex;flex-direction:column;gap:11px;margin-top:28px;}
+.feat{display:flex;align-items:flex-start;gap:13px;background:#fff;border-radius:12px;padding:16px 18px;border:1px solid rgba(90,173,110,.1);transition:transform .2s;}
+.feat:hover{transform:translateX(4px);}
+.fi{font-size:1.3rem;flex-shrink:0;}
+.feat h4{font-size:.87rem;font-weight:700;color:var(--g800);}
+.feat p{font-size:.76rem;color:var(--muted);margin-top:2px;line-height:1.5;}
+.vis-box{background:linear-gradient(140deg,var(--g800),var(--g600));border-radius:22px;padding:36px 28px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden;}
+.vis-box::after{content:'🌿';position:absolute;right:-10px;bottom:-12px;font-size:7rem;opacity:.07;}
+.vrow{display:flex;gap:14px;align-items:center;}
+.vn{font-family:'Playfair Display',serif;font-size:2.1rem;font-weight:800;color:var(--g300);min-width:62px;line-height:1;}
+.vt h4{color:#fff;font-weight:700;font-size:.87rem;}
+.vt p{color:rgba(255,255,255,.52);font-size:.74rem;margin-top:1px;}
+
+/* ── SEAWEED SOURCE ── */
+#seaweed{background:#fff;}
+.sw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;}
+.sw-card{background:var(--g50);border-radius:16px;padding:26px 20px;border:1px solid rgba(90,173,110,.12);transition:transform .25s,box-shadow .25s;}
+.sw-card:hover{transform:translateY(-5px);box-shadow:0 12px 36px rgba(26,74,46,.09);}
+.sw-icon{font-size:2.2rem;margin-bottom:10px;}
+.sw-card h3{font-size:.92rem;font-weight:700;color:var(--g800);margin-bottom:6px;}
+.sw-card p{font-size:.78rem;color:var(--muted);line-height:1.6;}
+.sw-tag{display:inline-block;margin-top:9px;background:var(--g100);color:var(--g700);padding:3px 10px;border-radius:100px;font-size:.68rem;font-weight:700;border:1px solid var(--g300);}
+
+/* ── MISSION ── */
+#mission{background:var(--cream);}
+.mvv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;}
+.mc{background:#fff;border-radius:18px;padding:30px 22px;border:1px solid rgba(90,173,110,.08);position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;}
+.mc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--g500);}
+.mc:hover{transform:translateY(-5px);box-shadow:0 14px 44px rgba(26,74,46,.08);}
+.mi{font-size:1.8rem;margin-bottom:12px;}
+.mc h3{font-family:'Playfair Display',serif;font-size:1.28rem;font-weight:700;color:var(--g800);margin-bottom:8px;}
+.mc p{font-size:.81rem;color:var(--muted);line-height:1.7;}
+.vtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;}
+.vt{background:var(--g100);color:var(--g800);padding:4px 11px;border-radius:100px;font-size:.72rem;font-weight:600;border:1px solid var(--g300);}
+
+/* ── PRODUCTS ── */
+#products{background:var(--beige);}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;}
+.pc{border-radius:16px;overflow:hidden;background:#fff;border:1px solid rgba(90,173,110,.09);transition:transform .25s,box-shadow .25s;cursor:pointer;}
+.pc:hover{transform:translateY(-5px);box-shadow:0 12px 36px rgba(26,74,46,.09);}
+.pv{height:130px;display:flex;align-items:center;justify-content:center;font-size:3.4rem;}
+.c1{background:linear-gradient(135deg,#d4edda,#a8d5b0);}
+.c2{background:linear-gradient(135deg,#c8e6c9,#81c784);}
+.c3{background:linear-gradient(135deg,#dcedc8,#aed581);}
+.c4{background:linear-gradient(135deg,#e8f5eb,#b2dfdb);}
+.c5{background:linear-gradient(135deg,#f1f8e9,#c5e1a5);}
+.c6{background:linear-gradient(135deg,#e0f2f1,#80cbc4);}
+.pb{padding:18px 16px;}
+.ptag{display:inline-block;font-size:.63rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;background:var(--g100);color:var(--g700);padding:3px 8px;border-radius:100px;margin-bottom:5px;}
+.pb h3{font-size:.88rem;font-weight:700;color:var(--g800);margin-bottom:3px;}
+.pb p{font-size:.75rem;color:var(--muted);line-height:1.55;}
+
+/* ── MARKET ── */
+#market{background:var(--g800);}
+.advs{display:flex;flex-direction:column;gap:11px;margin-top:28px;}
+.adv{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:16px 18px;transition:background .2s;}
+.adv:hover{background:rgba(255,255,255,.12);}
+.an{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:800;color:var(--g400);min-width:36px;line-height:1;}
+.adv h4{color:#fff;font-size:.87rem;font-weight:700;}
+.adv p{color:rgba(255,255,255,.52);font-size:.76rem;margin-top:3px;line-height:1.5;}
+.chart-box{background:rgba(255,255,255,.06);border-radius:18px;padding:26px 22px;border:1px solid rgba(255,255,255,.09);}
+.chart-box h4{font-size:.72rem;font-weight:700;color:rgba(255,255,255,.5);margin-bottom:18px;letter-spacing:.06em;text-transform:uppercase;}
+.br{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.bl{font-size:.72rem;color:rgba(255,255,255,.45);width:34px;flex-shrink:0;}
+.bt{flex:1;height:8px;background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden;}
+.bf{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--g400),var(--g500));width:0;transition:width 1.4s ease;}
+.bv{font-size:.72rem;font-weight:700;color:var(--g300);width:32px;text-align:right;}
+
+/* ── FINANCIAL ── */
+#financial{background:var(--cream);}
+.fin{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;}
+.fcard{background:#fff;border:1px solid rgba(90,173,110,.1);border-radius:18px;padding:28px 22px;transition:transform .25s,box-shadow .25s;}
+.fcard:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(26,74,46,.08);}
+.fcard .ficon{font-size:1.8rem;margin-bottom:12px;}
+.fcard h3{font-size:.95rem;font-weight:700;color:var(--g800);margin-bottom:7px;}
+.fcard p{font-size:.8rem;color:var(--muted);line-height:1.65;}
+.fcard .ftg{display:inline-block;margin-top:10px;background:var(--g100);color:var(--g700);padding:3px 10px;border-radius:100px;font-size:.68rem;font-weight:700;border:1px solid var(--g300);}
+
+/* ── WHY ── */
+#why{background:var(--beige);}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px;}
+.wc{background:#fff;border-radius:16px;padding:26px 18px;text-align:center;border:1px solid rgba(90,173,110,.1);transition:transform .25s,box-shadow .25s;}
+.wc:hover{transform:translateY(-5px);box-shadow:0 12px 36px rgba(26,74,46,.08);}
+.wi{font-size:2rem;margin-bottom:12px;}
+.wc h3{font-size:.9rem;font-weight:700;color:var(--g800);margin-bottom:5px;}
+.wc p{font-size:.76rem;color:var(--muted);line-height:1.6;}
+.why-quote{margin-top:28px;text-align:center;background:var(--g100);border-radius:14px;padding:24px 28px;border:1px solid var(--g300);}
+.why-quote p{font-size:1rem;color:var(--g800);font-weight:500;font-style:italic;}
+
+/* ── CONTACT ── */
+#contact{background:#fff;}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;margin-top:40px;}
+.citems{display:flex;flex-direction:column;gap:12px;}
+.ci{display:flex;gap:14px;align-items:center;background:var(--g50);border-radius:12px;padding:16px 18px;border:1px solid rgba(90,173,110,.1);}
+.cion{font-size:1.3rem;}
+.clbl{font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g700);}
+.cval{font-size:.88rem;font-weight:600;color:var(--ink);margin-top:1px;}
+.cform{background:var(--g50);border-radius:18px;padding:28px 24px;border:1px solid rgba(90,173,110,.1);}
+.cform h3{font-size:.95rem;font-weight:700;color:var(--g800);margin-bottom:18px;}
+.fg{margin-bottom:11px;}
+.fg label{display:block;font-size:.7rem;font-weight:600;color:var(--muted);margin-bottom:4px;}
+.fg input,.fg textarea{width:100%;padding:9px 12px;border-radius:8px;border:1.5px solid rgba(90,173,110,.2);background:#fff;color:var(--ink);font-family:'Inter',sans-serif;font-size:.84rem;outline:none;transition:border-color .2s;resize:vertical;}
+.fg input:focus,.fg textarea:focus{border-color:var(--g500);}
+.fbtn{width:100%;background:var(--g800);color:#fff;padding:12px;border-radius:100px;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:.88rem;font-weight:600;transition:background .2s,transform .2s;margin-top:4px;}
+.fbtn:hover{background:var(--g700);transform:translateY(-2px);}
+.form-msg{display:none;margin-top:10px;padding:11px 14px;border-radius:8px;font-size:.81rem;font-weight:600;text-align:center;}
+.form-msg.ok{background:var(--g100);color:var(--g800);border:1px solid var(--g300);}
+.form-msg.err{background:#fde8e8;color:#8b2020;border:1px solid #f5c0c0;}
+
+/* ── CTA ── */
+#cta{background:var(--g800);text-align:center;padding:100px 60px;position:relative;overflow:hidden;}
+#cta::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(90,173,110,.15),transparent 62%);border-radius:50%;}
+#cta h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.8rem);font-weight:800;color:#fff;position:relative;z-index:2;}
+#cta p{color:rgba(255,255,255,.6);font-size:.97rem;margin:14px auto 36px;max-width:480px;position:relative;z-index:2;line-height:1.75;}
+.btn-white{background:#fff;color:var(--g800);padding:15px 40px;border-radius:100px;text-decoration:none;font-weight:700;font-size:.92rem;display:inline-block;transition:transform .2s,box-shadow .2s;position:relative;z-index:2;}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(0,0,0,.15);}
+
+/* ── FOOTER ── */
+footer{background:var(--g900);padding:36px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.fw{display:flex;align-items:center;gap:8px;text-decoration:none;}
+.fw-icon{width:28px;height:28px;background:var(--g700);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.fw-text{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;}
+.fw-text span:first-child{color:#fff;}
+.fw-text span:last-child{color:var(--g400);}
+footer p{color:rgba(255,255,255,.35);font-size:.74rem;}
+.ft{color:rgba(255,255,255,.48);font-size:.76rem;font-style:italic;}
+
+/* ── ANIMATIONS ── */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease;}
+.rl{opacity:0;transform:translateX(-22px);transition:opacity .65s ease,transform .65s ease;}
+.rr{opacity:0;transform:translateX(22px);transition:opacity .65s ease,transform .65s ease;}
+.rv.on,.rl.on,.rr.on{opacity:1;transform:translate(0);}
+.delay1{transition-delay:.1s!important;}
+.delay2{transition-delay:.2s!important;}
+.delay3{transition-delay:.3s!important;}
+
+/* ── COUNTER ANIMATION ── */
+.counter{display:inline-block;}
+
+/* ── HOVER TOOLTIP ── */
+[data-tip]{position:relative;}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--g900);color:#fff;padding:6px 11px;border-radius:7px;font-size:.72rem;font-weight:500;white-space:nowrap;pointer-events:none;z-index:99;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  #hero{grid-template-columns:1fr;padding:90px 22px 50px;text-align:center;}
+  .hero-btns{justify-content:center;}
+  .hero-quote{border-left:none;border-top:3px solid var(--g500);padding:12px 0 0;}
+  .hero-visual{margin-top:28px;}
+  .sec{padding:60px 22px;}
+  .grid2,.cgrid,.founders{grid-template-columns:1fr;gap:24px;}
+  .grid3,.sw-grid,.mvv,.fin,.pgrid{grid-template-columns:1fr 1fr;}
+  .grid4,.why-grid{grid-template-columns:1fr 1fr;}
+  footer{padding:28px 22px;flex-direction:column;text-align:center;}
+  #cta{padding:70px 22px;}
+}
+@media(max-width:520px){
+  .grid3,.sw-grid,.mvv,.fin,.pgrid,.grid4,.why-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nb">
+  <a href="#hero" class="logo">
+    <div class="logo-icon">🌿</div>
+    <div class="logo-text"><span>Jiva</span><span>Green</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#who">Who We Are</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#seaweed">Our Seaweed</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#financial">Financials</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- 1. HERO -->
+<section id="hero">
+  <div class="hero-glow"></div><div class="hero-glow2"></div>
+  <div>
+    <div class="badge">🌿 100% Biodegradable · Seaweed-Based</div>
+    <h1 class="hero-h1">JivaGreen –<br><span class="accent">Sustainable</span><br>Packaging for a<br>Better Planet</h1>
+    <p class="hero-sub">Innovative biodegradable packaging made from natural materials — designed for restaurants, supermarkets and food delivery companies.</p>
+    <p class="hero-quote">"Reducing plastic waste, one package at a time."</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-dark">Explore Products</a>
+      <a href="#who" class="btn-out">Meet the Team →</a>
+    </div>
+    <div class="scroll-hint" style="margin-top:40px;">↓ Scroll to discover</div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="logo-card">
+      <!-- LOGO LIMPIO -->
+      <div class="brand-logo">
+        <svg viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg">
+          <!-- caja base -->
+          <polygon points="50,80 110,106 110,148 50,122" fill="#2d7a4f"/>
+          <polygon points="170,80 110,106 110,148 170,122" fill="#1a4a2e"/>
+          <polygon points="50,80 110,54 170,80 110,106" fill="#5aad6e"/>
+          <!-- brillo tapa -->
+          <polygon points="68,72 110,60 152,72 110,84" fill="rgba(255,255,255,.15)"/>
+          <!-- hoja izquierda -->
+          <ellipse cx="88" cy="36" rx="10" ry="26" fill="#1a4a2e" transform="rotate(-18 88 36)"/>
+          <line x1="88" y1="12" x2="86" y2="58" stroke="#5aad6e" stroke-width="1.3" opacity=".7"/>
+          <!-- hoja derecha -->
+          <ellipse cx="132" cy="34" rx="9" ry="23" fill="#5aad6e" transform="rotate(16 132 34)"/>
+          <line x1="132" y1="13" x2="134" y2="55" stroke="#a8d5b0" stroke-width="1.2" opacity=".7"/>
+          <!-- ramita derecha -->
+          <path d="M180 28 Q196 44 190 66" stroke="#5aad6e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <ellipse cx="191" cy="40" rx="7" ry="14" fill="#5aad6e" transform="rotate(25 191 40)" opacity=".85"/>
+          <!-- texto -->
+          <text x="110" y="132" text-anchor="middle" font-family="Georgia,serif" font-size="0" fill="none">invisible</text>
+        </svg>
+        <!-- Nombre debajo del icono -->
+        <div style="display:flex;align-items:baseline;gap:3px;">
+          <span style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:#1a4a2e;line-height:1;">Jiva</span>
+          <span style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:#5aad6e;line-height:1;">Green</span>
+        </div>
+        <div class="brand-tagline-sm">Sustainable Packaging</div>
+      </div>
+
+      <div class="eco-pills">
+        <span class="pill">♻️ Biodegradable</span>
+        <span class="pill">🌿 Seaweed-based</span>
+        <span class="pill">⏱️ 60-day compost</span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat"><div class="n counter" data-target="100">0</div><div class="l">% Renewable</div></div>
+        <div class="stat"><div class="n counter" data-target="60">0</div><div class="l">Day Compost</div></div>
+        <div class="stat"><div class="n">0%</div><div class="l">Plastic</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. WHO WE ARE -->
+<section id="who" class="sec">
+  <div class="grid2">
+    <div class="rl">
+      <span class="sec-label lt">👥 Who We Are</span>
+      <h2 class="title wh" style="margin-top:8px;">Meet the founders</h2>
+      <div class="who-quote">"We are Jimena and Valeria, students of International Trade and co-founders of JivaGreen. We created this company with the aim of offering sustainable alternatives to traditional plastic packaging. Our passion for the environment and innovation inspired us to develop a business that combines profitability with environmental responsibility."</div>
+      <p class="who-note">Young entrepreneurs committed to sustainability — building a greener future from Spain.</p>
+    </div>
+    <div class="founders rr">
+      <div class="fc">
+        <div class="avatar">👩</div>
+        <h3>Jimena</h3>
+        <p>Co-Founder &amp; Business Development</p>
+        <span class="ftag">International Trade</span>
+      </div>
+      <div class="fc">
+        <div class="avatar">👩‍💼</div>
+        <h3>Valeria</h3>
+        <p>Co-Founder &amp; Sustainability Director</p>
+        <span class="ftag">International Trade</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ABOUT -->
+<section id="about" class="sec">
+  <span class="sec-label">🌱 About the Business</span>
+  <h2 class="title" style="margin-top:8px;">What is JivaGreen?</h2>
+  <p class="lead">JivaGreen is specialized in the production of biodegradable packaging made from algae and plant-based materials — for restaurants, supermarkets and delivery companies that want to reduce their environmental impact.</p>
+  <div class="grid2" style="margin-top:40px;">
+    <div class="feat-list rl">
+      <div class="feat"><div class="fi">♻️</div><div><h4>100% Biodegradable</h4><p>No microplastics, no toxic residue — completely safe for soil and oceans.</p></div></div>
+      <div class="feat"><div class="fi">⏱️</div><div><h4>Compostable in less than 60 days</h4><p>Faster decomposition than most organic food waste.</p></div></div>
+      <div class="feat"><div class="fi">🌊</div><div><h4>Made from Renewable Resources</h4><p>Seaweed grows without freshwater, fertilisers or land — the most sustainable crop on Earth.</p></div></div>
+      <div class="feat"><div class="fi">🏭</div><div><h4>Eco-Friendly Production</h4><p>Low-energy manufacturing with a 3× lower carbon footprint than conventional plastic.</p></div></div>
+    </div>
+    <div class="vis-box rr">
+      <div class="vrow"><div class="vn">3×</div><div class="vt"><h4>Lower CO₂ emissions</h4><p>vs. conventional plastic production</p></div></div>
+      <div class="vrow"><div class="vn">0</div><div class="vt"><h4>Microplastics released</h4><p>Complete biodegradation, zero residue</p></div></div>
+      <div class="vrow"><div class="vn">60t</div><div class="vt"><h4>Plastic eliminated per client/year</h4><p>Measurable impact from day one</p></div></div>
+      <div class="vrow"><div class="vn">45d</div><div class="vt"><h4>Fastest compost time</h4><p>For our lightest product lines</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEAWEED SOURCE -->
+<section id="seaweed" class="sec">
+  <span class="sec-label">🌊 Our Raw Material</span>
+  <h2 class="title" style="margin-top:8px;">Where we source<br>our seaweed</h2>
+  <p class="lead">We work with certified seaweed farms across Europe's Atlantic coast — the cleanest and most productive seaweed waters in the world.</p>
+  <div class="sw-grid rv">
+    <div class="sw-card" data-tip="Atlantic coast, NW Spain">
+      <div class="sw-icon">🇪🇸</div>
+      <h3>Galicia, Spain</h3>
+      <p>Atlantic kelp farms with no artificial inputs. Rich in agar and carrageenan — ideal for flexible packaging films.</p>
+      <span class="sw-tag">Primary Source</span>
+    </div>
+    <div class="sw-card" data-tip="Certified organic farms">
+      <div class="sw-icon">🇵🇹</div>
+      <h3>Portugal Atlantic Coast</h3>
+      <p>Certified organic seaweed cultivated in marine protected areas, ensuring traceability and quality.</p>
+      <span class="sw-tag">Organic Certified</span>
+    </div>
+    <div class="sw-card" data-tip="Cold-water, high-quality kelp">
+      <div class="sw-icon">🇮🇪</div>
+      <h3>Ireland &amp; Scotland</h3>
+      <p>Cold-water kelp with exceptional structural properties — used in our rigid container product line.</p>
+      <span class="sw-tag">Rigid Packaging</span>
+    </div>
+    <div class="sw-card" data-tip="Macroalgae">
+      <div class="sw-icon">🌿</div>
+      <h3>Kelp (Macroalgae)</h3>
+      <p>The backbone of our film-based products. Kelp grows up to 50cm/day and absorbs CO₂ as it grows.</p>
+      <span class="sw-tag">Main Species</span>
+    </div>
+    <div class="sw-card" data-tip="Gelatinous texture agent">
+      <div class="sw-icon">🔴</div>
+      <h3>Red Algae (Agar)</h3>
+      <p>Natural agar extracted from red algae provides binding strength to our biodegradable sachets and wraps.</p>
+      <span class="sw-tag">Binding Agent</span>
+    </div>
+    <div class="sw-card" data-tip="Fully traceable supply chain">
+      <div class="sw-icon">🔗</div>
+      <h3>Full Traceability</h3>
+      <p>Every batch is traceable from ocean to shelf. We partner only with MSC-aligned farms to ensure sustainability standards.</p>
+      <span class="sw-tag">MSC Aligned</span>
+    </div>
+  </div>
+</section>
+
+<!-- 4. MISSION / VISION / VALUES -->
+<section id="mission" class="sec">
+  <span class="sec-label">🎯 Mission, Vision &amp; Values</span>
+  <h2 class="title" style="margin-top:8px;">Our purpose drives<br>everything we do</h2>
+  <div class="mvv rv">
+    <div class="mc"><div class="mi">🎯</div><h3>Mission</h3><p>To reduce plastic pollution by providing sustainable packaging solutions that businesses can adopt without sacrificing quality or budget.</p></div>
+    <div class="mc"><div class="mi">👁️</div><h3>Vision</h3><p>To become a leading eco-friendly packaging company in Europe, making biodegradable packaging the new industry standard.</p></div>
+    <div class="mc"><div class="mi">💚</div><h3>Values</h3><p>Four principles guide everything we build:</p>
+      <div class="vtags">
+        <span class="vt">🌱 Sustainability</span>
+        <span class="vt">💡 Innovation</span>
+        <span class="vt">🤝 Responsibility</span>
+        <span class="vt">⭐ Quality</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PRODUCTS -->
+<section id="products" class="sec">
+  <span class="sec-label">📦 Products &amp; Services</span>
+  <h2 class="title" style="margin-top:8px;">Packaging for every need</h2>
+  <p class="lead">Biodegradable packaging solutions adapted to restaurants, supermarkets and food delivery companies.</p>
+  <div class="pgrid rv">
+    <div class="pc"><div class="pv c1">🥡</div><div class="pb"><span class="ptag">Food Containers</span><h3>Seaweed Take-Out Boxes</h3><p>Leak-proof, grease-resistant. Compostable in 45 days. Ideal for restaurants.</p></div></div>
+    <div class="pc"><div class="pv c2">🥤</div><div class="pb"><span class="ptag">Beverages</span><h3>Algae Cups &amp; Lids</h3><p>Hot &amp; cold cups from algae cellulose. No plastic coating — 100% compostable.</p></div></div>
+    <div class="pc"><div class="pv c3">🛍️</div><div class="pb"><span class="ptag">Eco-Friendly Bags</span><h3>Compostable Bags</h3><p>Produce and shopping bags for supermarkets — strong, flexible, plastic-free.</p></div></div>
+    <div class="pc"><div class="pv c4">🍱</div><div class="pb"><span class="ptag">Delivery Packaging</span><h3>Delivery Trays &amp; Wraps</h3><p>Food-safe trays and wax-free wraps for catering and delivery businesses.</p></div></div>
+    <div class="pc"><div class="pv c5">📦</div><div class="pb"><span class="ptag">Shipping</span><h3>Eco Mailer Boxes</h3><p>Protective shipping boxes from pressed seaweed pulp — strong and sustainable.</p></div></div>
+    <div class="pc"><div class="pv c6">🍶</div><div class="pb"><span class="ptag">Condiments</span><h3>Biodegradable Sachets</h3><p>Sauce sachets in dissolvable, food-grade algae film — zero waste.</p></div></div>
+  </div>
+</section>
+
+<!-- 6. MARKET -->
+<section id="market" class="sec">
+  <div class="grid2">
+    <div class="rl">
+      <span class="sec-label lt">📊 Market &amp; Competitive Advantage</span>
+      <h2 class="title wh" style="margin-top:8px;">A growing market,<br>a clear edge</h2>
+      <p class="lead wh">The demand for sustainable products is increasing worldwide. Tightening EU plastic regulations make JivaGreen the obvious choice.</p>
+      <div class="advs">
+        <div class="adv"><div class="an">01</div><div><h4>Lower Environmental Impact</h4><p>3× less CO₂ and zero microplastics vs. standard plastics.</p></div></div>
+        <div class="adv"><div class="an">02</div><div><h4>Competitive Pricing</h4><p>Bulk contracts make JivaGreen cost-effective at scale.</p></div></div>
+        <div class="adv"><div class="an">03</div><div><h4>Innovative Materials</h4><p>Our seaweed blend outperforms standard bio-plastics in strength and decomposition speed.</p></div></div>
+      </div>
+    </div>
+    <div class="chart-box rr">
+      <h4>🌍 Biodegradable packaging market growth</h4>
+      <div class="br"><span class="bl">2022</span><div class="bt"><div class="bf" data-w="40"></div></div><span class="bv">$4.2B</span></div>
+      <div class="br"><span class="bl">2023</span><div class="bt"><div class="bf" data-w="52"></div></div><span class="bv">$5.5B</span></div>
+      <div class="br"><span class="bl">2024</span><div class="bt"><div class="bf" data-w="65"></div></div><span class="bv">$6.9B</span></div>
+      <div class="br"><span class="bl">2025</span><div class="bt"><div class="bf" data-w="80"></div></div><span class="bv">$8.2B</span></div>
+      <div class="br"><span class="bl">2026</span><div class="bt"><div class="bf" data-w="93"></div></div><span class="bv">$9.7B</span></div>
+      <p style="font-size:.67rem;color:rgba(255,255,255,.3);margin-top:10px;">* Global market projections (est.)</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FINANCIAL -->
+<section id="financial" class="sec">
+  <span class="sec-label">💰 Financial &amp; Feasibility</span>
+  <h2 class="title" style="margin-top:8px;">A financially viable<br>green business</h2>
+  <p class="lead">JivaGreen is viable due to growing demand, EU plastic regulations and a scalable, low-waste production model.</p>
+  <div class="fin rv">
+    <div class="fcard"><div class="ficon">📈</div><h3>Growing Market</h3><p>The global biodegradable packaging market is projected to exceed $12B by 2028, growing at 6.5% annually.</p><span class="ftg">+6.5% CAGR</span></div>
+    <div class="fcard"><div class="ficon">💹</div><h3>Long-Term Profitability</h3><p>B2B subscription model ensures recurring revenue. Clients save at volume — we grow sustainably together.</p><span class="ftg">Recurring Revenue</span></div>
+    <div class="fcard"><div class="ficon">🔄</div><h3>Scalable Business Model</h3><p>From local restaurants to European supermarket chains — scales without proportional cost increase.</p><span class="ftg">B2B Scalable</span></div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why" class="sec">
+  <span class="sec-label">🌍 Why Choose Us?</span>
+  <h2 class="title" style="margin-top:8px;">Four reasons to choose<br>JivaGreen</h2>
+  <div class="why-grid rv">
+    <div class="wc"><div class="wi">🌱</div><h3>Sustainability First</h3><p>Every product is designed with the environment at its core — from raw material to end of life.</p></div>
+    <div class="wc"><div class="wi">💡</div><h3>True Innovation</h3><p>Seaweed-based materials outperform conventional bio-plastics in strength and decomposition speed.</p></div>
+    <div class="wc"><div class="wi">🤝</div><h3>Trusted Partnership</h3><p>We work as long-term partners, supporting your sustainability goals every step of the way.</p></div>
+    <div class="wc"><div class="wi">🏆</div><h3>Proven Results</h3><p>Clients eliminate 60+ tonnes of plastic per year and measurably reduce their carbon footprint.</p></div>
+  </div>
+  <div class="why-quote rv">
+    <p>"Choosing JivaGreen means choosing sustainability, innovation and a better future for the planet."</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec">
+  <span class="sec-label">📞 Contact Us</span>
+  <h2 class="title" style="margin-top:8px;">Let's build something<br>green together</h2>
+  <p class="lead">Contact us for partnerships, investment opportunities, or to get your free sample pack.</p>
+  <div class="cgrid">
+    <div class="citems rl">
+      <div class="ci"><div class="cion">📧</div><div><div class="clbl">Email</div><div class="cval">jivagreen@email.com</div></div></div>
+      <div class="ci"><div class="cion">📍</div><div><div class="clbl">Location</div><div class="cval">Spain, Europe</div></div></div>
+      <div class="ci"><div class="cion">🌐</div><div><div class="clbl">Website</div><div class="cval">www.jivagreen.com</div></div></div>
+      <div class="ci"><div class="cion">🤝</div><div><div class="clbl">Open for</div><div class="cval">Partnerships &amp; Investment</div></div></div>
+    </div>
+    <div class="cform rr">
+      <h3>Send us a message</h3>
+      <div class="fg"><label>Your Name</label><input type="text" id="fname" placeholder="e.g. María García"></div>
+      <div class="fg"><label>Email</label><input type="email" id="femail" placeholder="your@email.com"></div>
+      <div class="fg"><label>Company</label><input type="text" id="fco" placeholder="Your business name"></div>
+      <div class="fg"><label>Message</label><textarea id="fmsg" rows="4" placeholder="Tell us about your packaging needs..."></textarea></div>
+      <button class="fbtn" id="fsend">Send Message 🌿</button>
+      <div class="form-msg" id="fout"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <h2>Join us in creating<br>a greener future.</h2>
+  <p>Together we can reduce plastic waste, lower CO₂ emissions and promote sustainable consumption — one package at a time.</p>
+  <a href="#contact" class="btn-white">Get Your Free Sample Pack →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#hero" class="fw">
+    <div class="fw-icon">🌿</div>
+    <div class="fw-text"><span>Jiva</span><span>Green</span></div>
+  </a>
+  <span class="ft">"Better Packaging. Better Planet."</span>
+  <p>© 2025 JivaGreen · Sustainable Packaging · Spain</p>
+</footer>
+
+<script>
+// ── Scroll reveal
+const io = new IntersectionObserver(entries =>
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); }),
+  {threshold:0.1}
+);
+document.querySelectorAll('.rv,.rl,.rr').forEach(el => io.observe(el));
+
+// ── Nav shadow
+window.addEventListener('scroll', () =>
+  document.getElementById('nb').classList.toggle('scrolled', scrollY > 40)
+);
+
+// ── Animated bars
+const barIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      const w = e.target.getAttribute('data-w');
+      setTimeout(() => { e.target.style.width = w + '%'; }, 150);
+      barIO.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.bf').forEach(b => { b.style.width='0'; barIO.observe(b); });
+
+// ── Counters
+const ctrIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    const el = e.target;
+    const target = +el.getAttribute('data-target');
+    let cur = 0;
+    const step = Math.ceil(target / 40);
+    const timer = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = cur;
+      if(cur >= target) clearInterval(timer);
+    }, 30);
+    ctrIO.unobserve(el);
+  });
+},{threshold:0.5});
+document.querySelectorAll('.counter').forEach(el => ctrIO.observe(el));
+
+// ── Contact form → mailto
+document.getElementById('fsend').addEventListener('click', function(){
+  const name = document.getElementById('fname').value.trim();
+  const email = document.getElementById('femail').value.trim();
+  const co   = document.getElementById('fco').value.trim();
+  const msg  = document.getElementById('fmsg').value.trim();
+  const out  = document.getElementById('fout');
+  if(!name || !email || !msg){
+    out.textContent = '⚠️ Please fill in Name, Email and Message.';
+    out.className = 'form-msg err'; out.style.display = 'block'; return;
+  }
+  const sub = encodeURIComponent('JivaGreen Contact – ' + (co||name));
+  const bod = encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nCompany: '+co+'\n\n'+msg);
+  window.location.href = 'mailto:jivagreen@email.com?subject='+sub+'&body='+bod;
+  out.textContent = '✅ Opening your email client — or write us at jivagreen@email.com 🌿';
+  out.className = 'form-msg ok'; out.style.display = 'block';
+});
+
+// ── Product cards interactive pop
+document.querySelectorAll('.pc').forEach(c => {
+  c.addEventListener('click', function(){
+    this.style.transform = 'scale(1.03)';
+    setTimeout(() => { this.style.transform = ''; }, 200);
+  });
+});
+</script>
+</body>
+</html>
